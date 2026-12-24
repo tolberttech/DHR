@@ -1,0 +1,16 @@
+{
+  "name": "liberia-dhr",
+  "version": "1.0.0",
+  "description": "Offline-first digital health records for clinics and hospitals in Liberia",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "demo": "node --disable-warning=ExperimentalWarning server/demo.js",
+    "cli": "node --disable-warning=ExperimentalWarning server/cli.js",
+    "make-cert": "sh deploy/make-cert.sh",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "test:e2e": "sh test/e2e.sh"
+  }
+}

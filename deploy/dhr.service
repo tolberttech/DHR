@@ -1,0 +1,21 @@
+# /etc/systemd/system/dhr.service: starts the server when the computer turns on
+[Unit]
+Description=Liberia Health Records
+After=network.target
+
+[Service]
+User=dhr
+WorkingDirectory=/opt/dhr
+Environment=DHR_DATA=/var/lib/dhr
+Environment=DHR_TLS_CERT=/opt/dhr/certs/server.crt
+Environment=DHR_TLS_KEY=/opt/dhr/certs/server.key
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server/index.js
+Restart=always
+StateDirectory=dhr
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

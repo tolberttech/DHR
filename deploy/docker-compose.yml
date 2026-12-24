@@ -1,0 +1,17 @@
+# Internet server with automatic HTTPS. Run from this folder:
+#   DOMAIN=records.example.org docker compose up -d
+#   docker compose logs app      (shows the first-time setup code)
+services:
+  app:
+    build: ..
+    restart: unless-stopped
+    volumes: [data:/data]
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN} --to app:8080
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+volumes:
+  data:
+  caddy:
