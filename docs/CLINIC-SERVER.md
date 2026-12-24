@@ -23,6 +23,8 @@ Phones and computers reach it over the clinic Wi-Fi. No internet is needed for d
 
 ## Prepare each phone and computer (once each)
 
+Print [print/device-setup.pdf](print/device-setup.pdf): one page with these steps for Android and Windows. To change it, edit `print/device-setup.html` and print that from a browser.
+
 1. Copy `/etc/dhr/certs/clinic-ca.crt` to the device by USB cable or Bluetooth. It is not secret.
 2. Install it:
    - **Android:** Settings, search for "CA certificate", Install anyway, choose the file. Use Chrome.

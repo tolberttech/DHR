@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Set up a phone or computer: Health Records</title>
+<style>
+@font-face { font-family: AHN; src: url(../../web/fonts/ahn-latin.woff2) format("woff2"); font-weight: 200 800; }
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 10pt/1.34 AHN, system-ui, sans-serif; color: #171c33; max-width: 186mm; margin: 0 auto; }
+h1 { font-size: 19pt; line-height: 1.1; } h2 { font-size: 12.5pt; margin-bottom: 1.5mm; }
+.head { border-left: 5mm solid #1f2c5c; padding-left: 4mm; }
+.fill { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; margin: 4mm 0; } .fill div { display: flex; gap: 2mm; align-items: end; } .fill i { flex: 1; border-bottom: .3mm solid #171c33; height: 6mm; }
+section { border-top: .5mm solid #1f2c5c; padding-top: 2mm; margin-top: 3.5mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+ol { padding: 0; list-style: none; counter-reset: n; } ol li { counter-increment: n; position: relative; padding: 0 0 1.5mm 7mm; } ol li::before { content: counter(n); position: absolute; left: 0; font-weight: 700; font-size: 12pt; line-height: 1.1; color: #1f2c5c; }
+.stop { border: .6mm solid #a81e1e; padding: 2mm 3mm; margin-top: 3.5mm; } .stop b:first-child { color: #a81e1e; }
+code { font: 9pt/1.3 ui-monospace, "DejaVu Sans Mono", monospace; } small { font-size: 8.8pt; }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 8.8pt; } th, td { border: .25mm solid #7f89a8; padding: 1mm 2mm; } td { height: 6.3mm; }
+</style></head><body>
+<div class="head"><h1>Set up a phone or computer</h1><p>Do this once for each device, in the clinic, on the clinic Wi-Fi. About 5 minutes each.</p></div>
+<div class="fill"><div>Address: <b>https://</b><i></i></div><div>Wi-Fi name:<i></i></div><div>Help from:<i></i></div><div>Phone:<i></i></div></div>
+
+<section><h2>Before you start: put the clinic certificate on a USB drive</h2>
+<p>On the server, type this with your own USB drive's name:<br><code>sudo cp /etc/dhr/certs/clinic-ca.crt /media/$USER/USB-NAME/</code><br>
+Copy only <b>clinic-ca.crt</b>. Never copy a file ending in <b>.key</b>. Do not send the certificate by WhatsApp or email.</p></section>
+
+<section class="two"><div><h2>Android phone</h2><ol>
+<li>Set a <b>screen lock</b> (PIN or pattern) if there is none.</li>
+<li>Join the clinic Wi-Fi.</li>
+<li>Connect the phone to a computer by USB cable, choose <b>File transfer</b> on the phone, and copy <b>clinic-ca.crt</b> to its <b>Download</b> folder.</li>
+<li>Open <b>Settings</b> and search for <b>CA certificate</b>. Tap it, then <b>Install anyway</b>, and choose the file.<br><small>Not found? Look under Security, then “Encryption &amp; credentials” or “More security settings”, then “Install a certificate” or “Install from phone storage”.</small></li>
+<li>Open <b>Chrome</b> and type the address above, with https://. The <b>Sign in</b> page opens with no warning.</li>
+<li>Tap <b>⋮</b>, then <b>Add to Home screen</b> (or <b>Install app</b>).</li>
+</ol><p><small>Android may now say “Network may be monitored”. This is expected: it means the clinic certificate is installed.</small></p></div>
+<div><h2>Windows computer</h2><ol>
+<li>Join the clinic network. Sign in to Windows as an administrator.</li>
+<li>Open the USB drive and double-click <b>clinic-ca.crt</b>. Choose <b>Open</b>, then <b>Install Certificate</b>.</li>
+<li>Choose <b>Local Machine</b>, <b>Next</b>, then <b>Yes</b>.</li>
+<li>Choose <b>Place all certificates in the following store</b>, <b>Browse</b>, <b>Trusted Root Certification Authorities</b>, <b>OK</b>, <b>Next</b>, <b>Finish</b>.</li>
+<li>Close <b>Edge</b> or <b>Chrome</b> fully and open it again. Type the address above, with https://. The <b>Sign in</b> page opens with no warning.</li>
+<li>Edge: <b>⋯</b>, then <b>Apps</b> (or <b>More tools</b>, <b>Apps</b>), then <b>Install this site as an app</b>.<br>Chrome: <b>⋮</b>, then <b>Cast, save and share</b>, then <b>Install page as app</b>.</li>
+</ol></div></section>
+
+<div class="stop"><b>If you see “Your connection is not private”, stop.</b> Do not tap Advanced or continue. The certificate is not installed, or the address is wrong. Do the steps again, or call for help.</div>
+
+<section><h2>Check it works, with the person who will use it</h2><ol>
+<li>They open the app and sign in with their <b>own</b> username. The first time, they choose a new password.</li>
+<li>Wait until the top of the screen says <b>All saved</b>. Their records are now on the device.</li>
+<li>Turn off Wi-Fi (on a phone, use airplane mode). Tap the <b>padlock</b> at the top right and sign in again. It opens and says <b>Offline</b>.</li>
+<li>Turn Wi-Fi back on. If it asks, sign in again. When it says <b>All saved</b>, the device is ready.</li>
+</ol><p><b>Every day:</b> tap the <b>padlock</b> when you walk away. Never share a password. If a phone is lost, tell the person named above at once.</p></section>
+
+<section><h2>Devices done</h2><table><thead><tr><th style="width:36%">Device</th><th style="width:32%">Used by</th><th style="width:16%">Date</th><th>Checked by</th></tr></thead><tbody><tr><td><td><td><td><tr><td><td><td><td><tr><td><td><td><td><tr><td><td><td><td><tr><td><td><td><td></tbody></table></section>
+</body></html>
