@@ -8,21 +8,7 @@
 
 ## Inside the clinic
 
-1. Install Node.js 22.16 or newer on the computer and copy this folder to it. Turn on full-disk encryption if the computer supports it.
-2. Give the computer a fixed address in the router, for example `192.168.1.10`.
-3. Make a certificate, so that traffic on the Wi-Fi is encrypted (needs `openssl`):
-   ```
-   npm run make-cert -- 192.168.1.10
-   ```
-4. Install `certs/clinic-ca.crt` once on each device. Android: Settings → Security → Install a certificate → CA certificate. Windows: open the file → Install → Trusted Root Certification Authorities. iPhone: open the file, install the profile, then turn it on in Settings → General → About → Certificate Trust Settings.
-   Then move `certs/clinic-ca.key` to a USB drive in a safe.
-5. Start it:
-   ```
-   DHR_TLS_CERT=certs/server.crt DHR_TLS_KEY=certs/server.key npm start
-   ```
-   To start it whenever the computer turns on, use `deploy/dhr.service` (Linux).
-6. Open `https://192.168.1.10:8443` on any device, and enter the setup code shown on the server's screen.
-7. On each phone, choose **Add to Home screen** in the browser menu.
+Follow [CLINIC-SERVER.md](CLINIC-SERVER.md): what to buy, one install command, and the weekly routine.
 
 The server refuses to serve a network without HTTPS.
 
@@ -58,7 +44,7 @@ HTTPS certificates are obtained and renewed automatically.
 
 ## From the server's own screen
 
-Use the same settings as for `npm start`.
+On a clinic server use `sudo dhr …` instead. Otherwise use the same settings as for `npm start`.
 
 ```
 npm run cli -- backup
@@ -80,4 +66,4 @@ npm run cli -- verify-audit
 
 ## Updating
 
-Make a backup, replace the program folders (`server`, `shared`, `web`), and restart. Devices offer staff an Update button.
+Clinic server: run the install command again. Docker: make a backup, get the new version, then `docker compose up -d --build`. Devices offer staff an Update button.

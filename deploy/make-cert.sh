@@ -10,6 +10,9 @@ names="DNS:localhost"
 for n in "$@"; do
   case "$n" in *[!0-9.]*) names="$names,DNS:$n" ;; *) names="$names,IP:$n" ;; esac
 done
+if [ -f clinic-ca.crt ] && [ ! -f clinic-ca.key ]; then
+  echo "Put clinic-ca.key back in $(pwd) first (it is on the USB drive in the safe)."; exit 1
+fi
 if [ ! -f clinic-ca.key ]; then
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 3650 -keyout clinic-ca.key -out clinic-ca.crt \
     -subj "/CN=Clinic Health Records" -addext "basicConstraints=critical,CA:TRUE,pathlen:0" -addext "keyUsage=critical,keyCertSign,cRLSign"

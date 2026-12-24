@@ -14,7 +14,7 @@ Open http://localhost:8080. Everyone's password is `palm-tree-river`. Usernames:
 
 To see it work offline: sign in, turn off the network, register a patient, then reconnect.
 
-To run it for real, follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+To run it for real, follow [docs/CLINIC-SERVER.md](docs/CLINIC-SERVER.md) for a server inside the clinic, or [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for one on the internet.
 
 ## What it does
 
